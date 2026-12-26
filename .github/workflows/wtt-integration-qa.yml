@@ -1,0 +1,16 @@
+name: WTT Integration QA
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions: {}
+jobs:
+  integration:
+    name: WTT QA verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Expected red WTT-QA-8241
+        if: github.event.action == 'opened'
+        run: exit 1
+      - name: Expected green WTT-QA-8241
+        if: github.event.action == 'synchronize'
+        run: echo PASS
